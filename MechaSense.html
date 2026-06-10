@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="theme-color" content="#0d0f14"/>
+<title>MechaSense</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="topbar"><span class="brand">MECHASENSE v1.0</span><span class="clock" id="clock">--:--</span></div>
+<header><h1>MechaSense</h1><p>Sound-based fault detection system</p></header>
+<div class="tabs">
+  <button class="tab active" id="tb-live" data-tab="live">LIVE MIC</button>
+  <button class="tab" id="tb-upload" data-tab="upload">UPLOAD FILE</button>
+  <button class="tab" id="tb-log" data-tab="log">EVENT LOG</button>
+</div>
+<main id="tab-live">
+  <div class="panel">
+    <div class="ph"><div><span class="dot" id="liveDot"></span><span id="liveLabel">IDLE</span></div><span id="srLabel">--</span></div>
+    <div class="waveform-wrap"><canvas id="wv"></canvas></div>
+    <div class="db-row"><span class="db-label">dB</span><div class="db-track"><div class="db-fill" id="dbFill"></div></div><span class="db-val" id="dbVal">-- dB</span></div>
+  </div>
+  <div class="panel">
+    <div class="ph"><span>Diagnosis</span><span id="diagTime">--</span></div>
+    <div class="result-wrap">
+      <span class="result-state" id="resState">--</span>
+      <div class="result-main" id="resMain">WAITING...</div>
+      <div class="result-sub">Confidence: <span id="resConf">--</span></div>
+      <span class="result-badge" id="resBadge">--</span>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="ph"><span>Frequency Bands</span><span>LIVE</span></div>
+    <div class="freq-grid">
+      <div class="fb"><div class="fb-wrap"><div class="fb-fill" id="f0"></div></div><span class="fb-name">SUB</span></div>
+      <div class="fb"><div class="fb-wrap"><div class="fb-fill" id="f1"></div></div><span class="fb-name">LOW</span></div>
+      <div class="fb"><div class="fb-wrap"><div class="fb-fill" id="f2"></div></div><span class="fb-name">MID</span></div>
+      <div class="fb"><div class="fb-wrap"><div class="fb-fill" id="f3"></div></div><span class="fb-name">HIGH</span></div>
+      <div class="fb"><div class="fb-wrap"><div class="fb-fill" id="f4"></div></div><span class="fb-name">AIR</span></div>
+    </div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat"><div class="stat-label">Faults Found</div><div class="stat-val" id="stCount">0</div><div class="stat-unit">total</div></div>
+    <div class="stat"><div class="stat-label">Peak dB</div><div class="stat-val" id="stPeak">--</div><div class="stat-unit">decibels</div></div>
+    <div class="stat"><div class="stat-label">Duration</div><div class="stat-val" id="stDur">0</div><div class="stat-unit">seconds</div></div>
+  </div>
+  <div class="controls"><button class="btn primary" id="startBtn">START</button><button class="btn danger" id="stopBtn" disabled>STOP</button></div>
+  <div class="controls"><button class="btn" id="resetBtn">RESET STATS</button><button class="btn" data-tab="log">VIEW LOG</button></div>
+  <div class="notice">Hold phone near engine - Microphone access required</div>
+</main>
+<main id="tab-upload" class="hidden">
+  <div class="panel">
+    <div class="ph"><span>Audio File Upload</span><span>WAV / MP3 / OGG</span></div>
+    <div style="padding:12px">
+      <div class="upload-zone" id="dropZone">
+        <div class="uz-title">TAP TO SELECT FILE</div>
+        <p class="uz-sub">or drag and drop an audio file here</p>
+        <p class="uz-sub" style="margin-top:4px;font-size:9px">Supports .wav .mp3 .ogg .m4a</p>
+      </div>
+      <input type="file" id="fileInput" accept="audio/*" style="display:none"/>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="ph"><span>Analysis Result</span><span id="upTime">--</span></div>
+    <div class="upload-result">
+      <span class="ur-label">Diagnosis</span>
+      <div class="ur-val" id="urMain">Select a file above</div>
+      <div class="ur-sub">Confidence: <span id="urConf">--</span></div>
+    </div>
+    <div class="ur-bars" id="urBars"></div>
+  </div>
+  <div class="notice">Upload a recording of your car engine for analysis</div>
+</main>
+<main id="tab-log" class="hidden">
+  <div class="panel">
+    <div class="ph"><span>Event Log</span><span id="logCount">0 events</span></div>
+    <div class="log-body" id="logBody"><div class="log-entry info">System ready.</div></div>
+  </div>
+  <div class="controls"><button class="btn" id="exportBtn">EXPORT CSV</button><button class="btn" id="clearBtn">CLEAR LOG</button></div>
+  <div class="controls"><button class="btn" id="resetBtn2">RESET STATS</button></div>
+</main>
+<footer>MECHASENSE PROTOTYPE -- CS DEPT -- SOUND-BASED FAULT DETECTION</footer>
+<script src="app.js"></script>
+</body>
+</html>
